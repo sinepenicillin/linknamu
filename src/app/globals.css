@@ -1,3 +1,79 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ---------- 바닷속 배경 애니메이션 ---------- */
+
+.ocean-rays {
+  background:
+    linear-gradient(105deg, transparent 18%, rgba(255, 255, 255, 0.35) 24%, transparent 32%),
+    linear-gradient(100deg, transparent 45%, rgba(255, 255, 255, 0.28) 52%, transparent 60%),
+    linear-gradient(110deg, transparent 70%, rgba(255, 255, 255, 0.3) 76%, transparent 84%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  mask-image: linear-gradient(to bottom, black, transparent);
+  animation: ocean-rays 14s ease-in-out infinite alternate;
+}
+
+@keyframes ocean-rays {
+  from { transform: translateX(-3%); opacity: 0.8; }
+  to { transform: translateX(3%); opacity: 1; }
+}
+
+.ocean-swim-ltr { animation: ocean-swim-ltr linear infinite; }
+.ocean-swim-rtl { animation: ocean-swim-rtl linear infinite; }
+
+@keyframes ocean-swim-ltr {
+  from { transform: translateX(-160px); }
+  to { transform: translateX(calc(100vw + 160px)); }
+}
+
+@keyframes ocean-swim-rtl {
+  from { transform: translateX(calc(100vw + 160px)); }
+  to { transform: translateX(-160px); }
+}
+
+.ocean-bob { animation: ocean-bob 4s ease-in-out infinite; }
+
+@keyframes ocean-bob {
+  0%, 100% { translate: 0 -5px; }
+  50% { translate: 0 5px; }
+}
+
+.ocean-sway {
+  transform-origin: bottom center;
+  animation: ocean-sway ease-in-out infinite alternate;
+}
+
+@keyframes ocean-sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+.ocean-bubble { animation: ocean-bubble linear infinite; }
+
+@keyframes ocean-bubble {
+  from { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  to { transform: translateY(-105vh); opacity: 0; }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 정지된 배경을 보여줍니다. */
+@media (prefers-reduced-motion: reduce) {
+  .ocean-rays,
+  .ocean-swim-ltr,
+  .ocean-swim-rtl,
+  .ocean-bob,
+  .ocean-sway,
+  .ocean-bubble {
+    animation: none;
+  }
+  .ocean-swim-ltr { transform: translateX(20vw); }
+  .ocean-swim-rtl { transform: translateX(60vw); }
+  .ocean-bubble { display: none; }
+}

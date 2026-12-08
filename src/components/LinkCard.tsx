@@ -19,7 +19,7 @@ export default function LinkCard({ link }: { link: LinkItem }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => recordClick(link.id)}
-      className="flex w-full items-center gap-3 rounded-2xl border border-gray-200 bg-white px-5 py-4 font-medium shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+      className="flex w-full items-center gap-3 rounded-3xl border border-white/25 bg-white/10 px-6 py-[18px] font-medium text-white shadow-[0_8px_32px_rgba(2,18,50,0.25),inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl transition duration-200 hover:border-white/40 hover:bg-white/[0.16] active:scale-[0.99]"
     >
       {link.icon && <span className="text-xl" aria-hidden>{link.icon}</span>}
       <span className="flex-1 text-center">{link.title}</span>
